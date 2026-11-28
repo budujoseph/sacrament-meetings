@@ -1,5 +1,10 @@
 import MeetingDetail from "@/Components/MeetingDetail";
 import { getMeetingByDate } from "@/lib/meetings-db";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Current Meeting",
+};
 
 export default async function CurrentMeetingPage() {
     const today = new Date();

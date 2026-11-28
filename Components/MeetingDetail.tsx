@@ -1,8 +1,6 @@
 'use client'
 
-import Link from 'next/link';
 import type { SacramentMeeting } from '@/lib/types';
-import DeleteMeetingButton from './DeleteMeetingButton';
 
 interface MeetingDetailProps {
   meeting: SacramentMeeting;
@@ -121,16 +119,6 @@ export default function MeetingDetail({ meeting }: MeetingDetailProps) {
                 <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">Closing Prayer</h2>
                 <p className="font-semibold text-slate-900">{meeting.closingPrayer}</p>
             </section>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-3 print:hidden">
-                <Link
-                    href={`/meetings/${meeting.id}/edit`}
-                    className="inline-flex rounded-lg bg-amber-700 px-6 py-3 font-semibold text-white transition hover:bg-amber-800"
-                >
-                    Update Meeting
-                </Link>
-                <DeleteMeetingButton meetingId={meeting.id} />
-            </div>
 
             <div className="flex justify-center pt-4 print:hidden">
                 <button

@@ -1,14 +1,38 @@
 'use server'
-
+import { auth } from '@/auth';
 import { z } from 'zod';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { signIn } from '@/auth';
+import { AuthError } from 'next-auth';
+import { addMeeting, updateMeeting as updateMeetingInDB, deleteMeeting as deleteMeetingFromDB } from '@/lib/meetings-db';
 
-import {
-    addMeeting,
-    updateMeeting as updateMeetingInDB,
-    deleteMeeting as deleteMeetingFromDB
-} from '@/lib/meetings-db';
+async function requireOwnerSession() {
+    const session = await auth();
+    if (!session?.user) throw new Error('Not authenticated');
+    return session
+}
+
+export async function authenticate(
+    prevState: string | undefined,
+    formData: FormData
+) {
+    try {
+        await signIn('credentials', formData);
+    } catch (error) {
+        if (error instanceof AuthError) {
+            switch (error.type) {
+                case 'CredentialsSignin':
+                    return 'Invalid email or password';
+                default:
+                    return 'Something went wrong';
+            }
+        }
+        throw error;
+    }
+}
+
+
 
 const HymnSchema = z.object({
     number: z.coerce.number().int().positive(),
@@ -121,6 +145,8 @@ export async function createMeeting(
     formData: FormData
     ): Promise<State> {
 
+    await requireOwnerSession();
+    
     const validatedFields = MeetingFormSchema.safeParse({
         date: formData.get('date'),
         meetingType: formData.get('meetingType'),
@@ -153,10 +179,8 @@ export async function createMeeting(
         }
     }
 
-    revalidatePath('/meetings');
-    revalidatePath('/');
-
-    redirect('/meetings');
+    revalidatePath('/dashboard/meetings');
+    redirect('/dashboard/meetings');
 }
 
 export async function updateMeeting(
@@ -164,6 +188,8 @@ export async function updateMeeting(
     prevState: State,
     formData: FormData
 ): Promise<State> {
+
+    await requireOwnerSession();
 
     const validatedFields = MeetingFormSchema.safeParse({
         date: formData.get('date'),
@@ -202,14 +228,15 @@ export async function updateMeeting(
         }
     }
 
-    revalidatePath('/meetings');
-    revalidatePath('/');
+    revalidatePath('/dashboard/meetings');
     revalidatePath(`/meetings/${id}`);
-
-    redirect('/meetings');
+    redirect('/dashboard/meetings');
 }
 
 export async function deleteMeeting(id: number) {
+
+    await requireOwnerSession();
+
     try {
         const deleted = await deleteMeetingFromDB(id);
 
@@ -226,8 +253,5 @@ export async function deleteMeeting(id: number) {
         };
     }
 
-    revalidatePath('/meetings');
-    revalidatePath('/');
-
-    redirect('/meetings');
+    revalidatePath('/dashboard/meetings');
 }

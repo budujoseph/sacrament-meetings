@@ -2,7 +2,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export default function NavLinks() {
+export default function NavLinks({
+    isAuthenticated = false,
+}: {
+    isAuthenticated?: boolean;
+}) {
     const pathname = usePathname();
 
     return (
@@ -49,19 +53,23 @@ export default function NavLinks() {
                         </Link>
                     </li>
                     
+                    
                 
-                      <li>
-                        <Link
-                            href="/meetings/create"
-                            className={`inline-flex shrink-0 whitespace-nowrap rounded-lg px-4 py-2 font-medium transition-colors duration-200 ${
-                            pathname === "/meetings/create"
-                            ? "bg-white text-blue-700 shadow-sm"
-                            : "text-white hover:bg-blue-800 hover:text-white"
-                            }`}
-                        >
-                            Add Meeting
-                        </Link>
-                    </li>
+                    {isAuthenticated && (
+                        <li>
+                            <Link
+                                href="/dashboard/meetings"
+                                className={`inline-flex shrink-0 whitespace-nowrap rounded-lg px-4 py-2 font-medium transition-colors duration-200 ${
+                                pathname.startsWith("/dashboard")
+                                ? "bg-white text-blue-700 shadow-sm"
+                                : "text-white hover:bg-blue-800 hover:text-white"
+                                }`}
+                            >
+                                Dashboard
+                            </Link>
+                        </li>
+                    )}
+                    
                 </ul>
             </nav>
     )

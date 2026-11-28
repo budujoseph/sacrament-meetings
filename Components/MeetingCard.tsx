@@ -72,7 +72,7 @@ export default function MeetingCard({
                 {showManagementActions && (
                     <>
                         <Link
-                            href={`/meetings/${meeting.id}/edit`}
+                            href={`/dashboard/meetings/${meeting.id}/edit`}
                             className="inline-flex rounded-lg bg-amber-700 px-4 py-2 text-white transition-colors duration-300 hover:bg-amber-800"
                         >
                             Update Meeting

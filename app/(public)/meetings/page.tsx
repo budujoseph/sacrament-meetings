@@ -2,6 +2,11 @@ import { getMeetings, getMeetingsTotalPages } from '@/lib/meetings-db';
 import { MeetingSearch } from '@/Components/MeetingSearch';
 import MeetingCard from '@/Components/MeetingCard';
 import { Pagination } from '@/Components/Pagination';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Meetings",
+};
 
 export default async function MeetingsPage(props: {
   searchParams?: Promise<{ query?: string; page?: string }>;
@@ -19,7 +24,7 @@ export default async function MeetingsPage(props: {
     <div>
       <MeetingSearch />
       {meetings.map((m) => (
-        <MeetingCard key={m.id} meeting={m} showManagementActions />
+        <MeetingCard key={m.id} meeting={m} />
       ))}
       <Pagination totalPages={totalPages} />
     </div>

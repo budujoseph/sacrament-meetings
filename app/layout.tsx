@@ -3,6 +3,7 @@ import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";    
+import { SessionProvider } from "next-auth/react";
 
 
 const playfairDisplay = Playfair_Display({
@@ -14,8 +15,13 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meetings",
+  title: {
+    default: "Joseph Budu Larbi | Sacrament Meetings",
+    template: "%s | Sacrament Meetings"
+  },
+  
   description: "A web application for managing sacrament meetings, including scheduling, speakers, and announcements.",
+  metadataBase: "https://sacrament-meetings-pi-seven.vercel.app/"
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Header />
         <main>
-          {children}
+          <SessionProvider>{children}</SessionProvider>
         </main>
         <Footer />
       </body>

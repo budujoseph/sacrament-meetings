@@ -2,15 +2,16 @@
 import Link from "next/link";
 import { getRecentMeetings } from "@/lib/meetings-db";
 import MeetingCard from "@/Components/MeetingCard";
-
+import { UserGreeting } from "@/Components/User-greetings";
 export const revalidate = 60;
 
 export default async function HomePage() {
   const recentMeetings = await getRecentMeetings(3);
 
   return (
-    <div className="space-y-12">
 
+    <div className="space-y-12">
+      <div className="mt-2"><UserGreeting /></div>
       <section className="rounded-xl mt-2 bg-blue-900 px-6 py-16 text-center text-white sm:px-12">
         <h1 className="text-3xl font-bold sm:text-5xl font-playfair-display">
           Sacrament Meetings
